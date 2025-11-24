@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Cliente - Nova Horizons Air</title>
+    <link rel="stylesheet" href="StylesCss/stylespanel.css">
+    <link rel="icon" type="image/jpg" href="recursos/logonovaG.png"/>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="barra-top">
+        <div class="barra-top-contenido">
+            <a href="index.html">
+                <img src="recursos/navlogo.png" alt="Nova Horizon Air" class="barra-top-logo">
+            </a>
+            <a href="index.html">
+                <span class="barra-top-texto">NOVA HORIZONS AIR</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- PANEL -->
+    <main class="panel-layout">
+
+        <!-- SIDEBAR LATERAL -->
+        <aside class="panel-sidebar">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">👤</div>
+                <div>
+                    <p class="sidebar-name" id="sidebarNombreCliente">Cliente Nova</p>
+                    <p class="sidebar-email" id="sidebarEmailCliente">correo@ejemplo.com</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="panelcliente.html" class="sidebar-link active">
+                    <span class="sidebar-icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="buscarvueloclient.html" class="sidebar-link">
+                    <span class="sidebar-icon">🔍</span>
+                    <span>Buscar vuelos</span>
+                </a>
+                <a href="misreservas.html" class="sidebar-link">
+                    <span class="sidebar-icon">📄</span>
+                    <span>Mis reservas</span>
+                </a>
+                <a href="reservarvuelo.html" class="sidebar-link">
+                    <span class="sidebar-icon">✈</span>
+                    <span>Millas</span>
+                </a>
+            </nav>
+
+            <button class="sidebar-logout" id="btnCerrarSesionLateral">
+                ⏻ Cerrar sesión
+            </button>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <section class="panel-main">
+
+            <h1 class="registro-title">Panel del Cliente</h1>
+
+            <p class="panel-subtitle">
+                Bienvenido, <strong id="nombreCliente">Nombre del Cliente</strong>.  
+                Desde aquí puedes gestionar tus reservas, buscar nuevos vuelos y ver tu información.
+            </p>
+
+            <!-- Tarjetas de resumen (derecha) -->
+            <section class="panel-grid">
+
+                <article class="card" id="cardProximoVuelo">
+                    <h2>Próximo vuelo</h2>
+                    <p>
+                        Aún no tienes vuelos próximos.<br><br>
+                        <a href="buscarvueloclient.html" style="color:#001b30; font-weight:600;">
+                            Buscar un vuelo ahora
+                        </a>
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h2>Millas acumuladas</h2>
+                    <p class="big-number">0</p>
+                    <p>Todavía no has acumulado millas.</p>
+                </article>
+
+                <article class="card">
+                    <h2>Datos de tu cuenta</h2>
+                    <p>
+                        Tipo de cliente: <strong>Minorista</strong><br>
+                        Email: <strong id="emailCliente">correo@ejemplo.com</strong><br>
+                        Teléfono: <strong id="telefonoCliente">000-000</strong>
+                    </p>
+                </article>
+
+            </section>
+
+
+        <!-- OFERTAS DEL MES -->
+        <section class="panel-ofertas">
+            <h2 class="panel-section-title">Ofertas del mes</h2>
+
+            <div class="ofertas-grid">
+
+                <article class="card-oferta">
+                    <div class="oferta-img">
+                        <img src="recursos/miami.jpg" alt="Oferta Miami">
+                        <span class="badge-oferta">-25%</span>
+                    </div>
+                    <div class="oferta-info">
+                        <h3 class="oferta-destino">Santo Domingo → Miami</h3>
+                        <p class="oferta-detalle">Vuelo directo | 3 noches opcional</p>
+                        <p class="oferta-precio">
+                            Desde <span>US$ 320</span>
+                        </p>
+                        <a href="buscarvueloclient.html" class="oferta-link">Ver detalles</a>
+                    </div>
+                </article>
+            
+                <article class="card-oferta">
+                    <div class="oferta-img">
+                        <img src="recursos/newyork.jpg" alt="Oferta NYC">
+                        <span class="badge-oferta">-30%</span>
+                    </div>
+                    <div class="oferta-info">
+                        <h3 class="oferta-destino">Santo Domingo → Nueva York</h3>
+                        <p class="oferta-detalle">Escapadas de fin de semana</p>
+                        <p class="oferta-precio">
+                            Desde <span>US$ 480</span>
+                        </p>
+                        <a href="buscarvueloclient.html" class="oferta-link">Ver detalles</a>
+                    </div>
+                </article>
+            
+                <article class="card-oferta">
+                    <div class="oferta-img">
+                        <img src="recursos/madrid.jpg" alt="Oferta Madrid">
+                        <span class="badge-oferta">-20%</span>
+                    </div>
+                    <div class="oferta-info">
+                        <h3 class="oferta-destino">Santo Domingo → Madrid</h3>
+                        <p class="oferta-detalle">Incluye equipaje + asiento</p>
+                        <p class="oferta-precio">
+                            Desde <span>US$ 650</span>
+                        </p>
+                        <a href="buscarvueloclient.html" class="oferta-link">Ver detalles</a>
+                    </div>
+                </article>
+
+            
+            </div>
+
+        </section>
+
+            <!-- Acciones (se ven siempre, y en móvil hacen de menú principal) -->
+            <section class="panel-acciones">
+                <h2>Acciones</h2>
+
+                <div class="botones">
+
+                    <a href="buscarvueloclient.html">
+                        <button class="btn btn-primary">Buscar vuelos</button>
+                    </a>
+
+                    <a href="misreservas.html">
+                        <button class="btn btn-light">Ver mis reservas</button>
+                    </a>
+
+                    <a href="reservarvuelo.html">
+                        <button class="btn btn-light">Reservar</button>
+                    </a>
+
+                    <a href="iniciosesion.html">
+                        <button class="btn btn-danger">Cerrar sesión</button>
+                    </a>
+
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <img src="recursos/navlogo.png" alt="Logo" class="footer-logo">
+                <p class="footer-text">Nova Horizons Air — Un nuevo día, un nuevo vuelo.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Enlaces</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <!-- 👇 corregido -->
+                    <li><a href="buscarvueloclient.html">Reservas</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Contáctanos</h3>
+                <p class="footer-text">Tel: +1 (809) 555-2025</p>
+                <p class="footer-text">Email: info@novahorizonair.com</p>
+                <p class="footer-text">Santo Domingo, República Dominicana</p>
+            </div>
+
+            <div class="footer-bottom">
+                © 2025 Nova Horizons Air — Todos los derechos reservados.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="Scripts/panelcliente.js"></script>
+</body>
+</html>

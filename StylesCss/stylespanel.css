@@ -1,0 +1,522 @@
+/* ========== GENERAL LAYOUT ========== */
+
+body {
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* ========== HEADER ========== */
+
+.barra-top {
+    width: 100%;
+    height: 60px;
+    background-color: #00101f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #0f2840;
+}
+
+.barra-top-contenido {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra-top-logo {
+    height: 30px;
+}
+
+.barra-top-texto {
+    color: #ffffff;
+    letter-spacing: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.barra-top a {
+    text-decoration: none;
+}
+
+/* ========== PANEL: LAYOUT GENERAL SIDEBAR + CONTENIDO ========== */
+
+.panel-layout {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 40px;
+    display: flex;
+    gap: 24px;
+}
+
+/* Sidebar */
+.panel-sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #e5f0ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #001b30;
+}
+
+.sidebar-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.sidebar-email {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #111827;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-icon {
+    font-size: 1.1rem;
+}
+
+.sidebar-link:hover {
+    background: #f3f4f6;
+    transform: translateX(2px);
+}
+
+.sidebar-link.active {
+    background: #001b30;
+    color: #ffffff;
+}
+
+.sidebar-logout {
+    margin-top: auto;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-logout:hover {
+    background: #be123c;
+    transform: translateY(-1px);
+}
+
+/* Contenido principal a la derecha */
+.panel-main {
+    flex: 1;
+}
+
+/* Título / subtítulo */
+.registro-title {
+    font-size: 2.3rem;
+    margin-bottom: 8px;
+    margin-top: 5px;
+    font-weight: 800;
+    color: #00101f;
+    border-bottom: 3px solid #ffd533;
+    display: inline-block;
+    padding-bottom: 4px;
+}
+
+.panel-subtitle {
+    color: #001b30;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+/* ========== CARDS DE RESUMEN ========== */
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    font-size: 0.95rem;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+.big-number {
+    font-size: 2.3rem;
+    font-weight: 800;
+    margin: 4px 0 8px;
+    color: #00101f;
+}
+
+/* Evitar que el email se salga de la tarjeta */
+#emailCliente {
+    word-break: break-all;
+}
+
+/* Por si hay textos largos en cards */
+.card p {
+    overflow-wrap: break-word;
+}
+
+
+/* --- OFERTAS (VERSIÓN PEQUEÑA) --- */
+
+.card-oferta {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    transition: transform .12s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-oferta:hover {
+    transform: translateY(-2px);
+}
+
+/* Imagen más pequeña */
+.oferta-img {
+    position: relative;
+    width: 100%;
+    height: 105px;        
+    overflow: hidden;
+}
+
+.oferta-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-oferta {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #e11d48;
+    color: white;
+    font-size: 0.65rem;
+    padding: 4px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.oferta-info {
+    padding: 10px 12px;   
+}
+
+/* Títulos más pequeños */
+.oferta-destino {
+    font-size: 0.85rem;   
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #00101f;
+}
+
+/* Texto más pequeño */
+.oferta-detalle {
+    font-size: 0.75rem;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+/* Precio reducido */
+.oferta-precio {
+    font-size: 0.80rem;
+    margin-bottom: 8px;
+}
+
+.oferta-precio span {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #001b30;
+}
+
+/* Link compacto */
+.oferta-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #001b30;
+    text-decoration: none;
+}
+
+.oferta-link:hover {
+    text-decoration: underline;
+}
+
+
+.ofertas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 1100px) {
+    .ofertas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .ofertas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========== RESPONSIVE EXTRA PARA OFERTAS + MAPA ========== */
+
+@media (max-width: 1100px) {
+    .ofertas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .ofertas-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========== BOTONES / ACCIONES ========== */
+
+.btn {
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background-color: #001b30;
+    color: #ffd533;
+}
+
+.btn-primary:hover {
+    background-color: #01233f;
+}
+
+.btn-light {
+    background: white;
+    border: 1px solid #001b30;
+    color: #001b30;
+}
+
+.btn-light:hover {
+    background: #f3f4f6;
+}
+
+.btn-danger {
+    background: #b00020;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #9a001a;
+}
+
+/* Acciones: se ocultan por defecto (solo móvil las muestra) */
+.panel-acciones {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    margin-top: 25px;
+    display: none;
+}
+
+.panel-acciones h2 {
+    margin-bottom: 18px;
+}
+
+.panel-acciones .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.panel-acciones a {
+    flex: 1 1 220px;
+    text-decoration: none;
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+    background-color: #001b30; 
+    color: #ffffff;
+    padding: 50px 20px 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+.footer-title {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.footer-text {
+    color: #d0d0d0;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #d0d0d0;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #2a3f55;
+    font-size: 0.85rem;
+    color: #b5b5b5;
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Ajuste de grid en pantallas medianas */
+@media (max-width: 1100px) {
+    .panel-layout {
+        width: 94%;
+    }
+
+    .panel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MÓVIL: sin sidebar, cards en una columna, botones al final como menú */
+@media (max-width: 900px) {
+
+    .panel-layout {
+        width: 92%;
+        margin: 24px auto 32px;
+        flex-direction: column;
+    }
+
+    /* Ocultar sidebar en móvil */
+    .panel-sidebar {
+        display: none;
+    }
+
+    .panel-main {
+        width: 100%;
+    }
+
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Mostrar Acciones solo en móvil */
+    .panel-acciones {
+        display: block;
+        margin-top: 20px;
+    }
+}
+
+/* Responsive footer */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}

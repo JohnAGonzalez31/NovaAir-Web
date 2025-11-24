@@ -1,0 +1,501 @@
+/* ===== RESET BÁSICO ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== BARRA SUPERIOR ===== */
+.barra-top {
+  width: 100%;
+  height: 60px;
+  background-color: #00101f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 2px solid #0f2840;
+}
+
+.barra-top-contenido {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barra-top-logo {
+  height: 30px;
+}
+
+.barra-top-texto {
+  color: #ffffff;
+  letter-spacing: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.barra-top a {
+  text-decoration: none;
+}
+
+/* ===== LAYOUT PRINCIPAL ===== */
+.panel-container {
+  max-width: 1200px;
+  margin: 35px auto 40px;
+}
+
+/* CABECERA CON INFO DEL AGENTE */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.agente-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agente-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #dfe8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.agente-nombre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #001b30;
+}
+
+.agente-email {
+  font-size: 0.85rem;
+  color: #5d6d7e;
+}
+
+/* BOTONES GENÉRICOS */
+.btn-primario {
+  background: #001b30;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-primario:hover {
+  background: #022a4b;
+}
+
+.btn-secundario {
+  background: #f3f5fa;
+  color: #001b30;
+  border: 1px solid #d5dce8;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background: #e6ebf5;
+}
+
+/* ========== BUSCADOR POR CÓDIGO DE VUELO ========== */
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-buscar-vuelo {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 0.88rem;
+  min-width: 220px;
+}
+
+.input-buscar-vuelo:focus {
+  outline: none;
+  border-color: #001b30;
+  box-shadow: 0 0 0 2px rgba(0, 27, 48, 0.18);
+}
+
+
+/* ===== TARJETAS RESUMEN ===== */
+.panel-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card-resumen {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 15px 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.card-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.card-value {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #001b30;
+}
+
+/* ===== LAYOUT PANEL (MENÚ IZQ + CONTENIDO) ===== */
+.panel-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 25px;
+  align-items: flex-start;
+}
+
+/* MENÚ LATERAL */
+.panel-menu {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #001b30;
+}
+
+.menu-item:hover:not(:disabled) {
+  background: #e9f2ff;
+}
+
+.menu-item.active {
+  background: #001b30;
+  color: #ffffff;
+}
+
+.menu-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* CONTENIDO PRINCIPAL */
+.panel-main {
+  background: transparent;
+}
+
+.panel-main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 8px;  /* antes 15px */
+}
+
+.panel-main-header h2 {
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.panel-subtitle {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* ===== TABLA DE VUELOS ===== */
+.tabla-wrapper {
+  background: transparent;
+  margin-top: 5px;
+}
+
+.tabla-vuelos {
+  width: 100%;
+  border-collapse: collapse;   /* filas pegadas, tipo lista */
+}
+
+
+
+.tabla-vuelos thead tr th {
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  padding: 4px 8px;
+}
+
+
+
+
+.tabla-vuelos tbody tr {
+  background: #ffffff;
+  box-shadow: none;                 /* quitamos efecto “tarjetita” */
+  border-radius: 0;
+  border-bottom: 1px solid #eef0f2; /* línea fina entre filas */
+}
+
+.tabla-vuelos tbody tr td {
+  font-size: 0.88rem;
+  color: #111827;
+  padding: 10px 8px;
+}
+
+.tabla-vuelos tbody tr:last-child {
+  border-bottom: none;              /* opcional: sin línea al final */
+}
+
+/* ya no necesitamos redondear las esquinas por fila */
+.tabla-vuelos tbody tr td:first-child,
+.tabla-vuelos tbody tr td:last-child {
+  border-radius: 0;
+}
+
+
+/* Estado */
+.badge-estado {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
+
+.badge-estado.activo {
+  background: #e8f7ec;
+  color: #1f7a35;
+}
+
+.badge-estado.cancelado {
+  background: #fdeaea;
+  color: #b3261e;
+}
+
+/* Asientos */
+.text-asientos {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* ===== MENÚ DE TRES PUNTOS ===== */
+.acciones-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-menu {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.menu-opciones {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  min-width: 140px;
+  padding: 6px 0;
+  display: none;
+  z-index: 10;
+}
+
+.menu-opciones.open {
+  display: block;
+}
+
+.menu-opciones button {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.menu-opciones button:hover {
+  background: #f3f4f6;
+}
+
+.menu-opciones .opcion-cancelar {
+  color: #b3261e;
+}
+
+/* Mensaje vacío */
+.mensaje-vacio {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 22px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+}
+
+.modal h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #001b30;
+  box-shadow: 0 0 0 2px rgba(0,27,48,0.2);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 40px;
+  background-color: #001b30;
+  color: #ffffff;
+  padding: 40px 20px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.footer-logo {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.footer-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: #d0d0d0;
+  margin-bottom: 6px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #d0d0d0;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  grid-column: span 3;
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #2a3f55;
+  font-size: 0.85rem;
+  color: #b5b5b5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) {
+  .panel-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-menu {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}

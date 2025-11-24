@@ -1,0 +1,439 @@
+/* ========== GENERAL LAYOUT ========== */
+
+body {
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* ========== HEADER ========== */
+
+.barra-top {
+    width: 100%;
+    height: 60px;
+    background-color: #00101f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #0f2840;
+}
+
+.barra-top-contenido {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra-top-logo {
+    height: 30px;
+}
+
+.barra-top-texto {
+    color: #ffffff;
+    letter-spacing: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.barra-top a {
+    text-decoration: none;
+}
+
+/* ========== PANEL: LAYOUT GENERAL SIDEBAR + CONTENIDO ========== */
+
+.panel-layout {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 40px;
+    display: flex;
+    gap: 24px;
+}
+
+/* Sidebar */
+.panel-sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #e5f0ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #001b30;
+}
+
+.sidebar-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.sidebar-email {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #111827;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-icon {
+    font-size: 1.1rem;
+}
+
+.sidebar-link:hover {
+    background: #f3f4f6;
+    transform: translateX(2px);
+}
+
+.sidebar-link.active {
+    background: #001b30;
+    color: #ffffff;
+}
+
+.sidebar-logout {
+    margin-top: auto;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-logout:hover {
+    background: #be123c;
+    transform: translateY(-1px);
+}
+
+
+
+
+/* ========== HISTORIAL DE RESERVAS (MISRESERVAS) ========== */
+
+.card-historial {
+  width: 100%;
+}
+
+.historial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.historial-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.historial-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.historial-contador {
+  font-size: 0.8rem;
+  color: #444;
+  background: #f1f4fa;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d3dced;
+}
+
+.tabla-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.reserva-row {
+  border: 1px solid #e0e5f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reserva-row-main {
+  display: grid;
+  grid-template-columns: 1.2fr 1.1fr 0.9fr;
+  gap: 8px;
+}
+
+.reserva-row-col p {
+  margin: 2px 0;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.reserva-codigo {
+  font-weight: 600;
+  color: #001b30;
+}
+
+.reserva-vuelo {
+  font-weight: 600;
+}
+
+.reserva-fecha,
+.reserva-detalle {
+  color: #666;
+}
+
+.reserva-total {
+  font-weight: 600;
+  color: #001b30;
+}
+
+.reserva-estado {
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.reserva-estado-pago {
+  background: #e9f6ff;
+  color: #0b5ed7;
+}
+
+.reserva-estado-reserva {
+  background: #e8f7ec;
+  color: #1f7a35;
+}
+
+/* cuando está cancelada */
+.reserva-cancelada {
+  background: #fdf3f3;
+  border-color: #f3c3c3;
+}
+
+.reserva-cancelada .reserva-estado-reserva {
+  background: #fdeaea;
+  color: #b3261e;
+}
+
+.reserva-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-secundario,
+.btn-cancelar-reserva {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #ccd3dd;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.btn-secundario:hover {
+  background: #f3f6fb;
+}
+
+.btn-cancelar-reserva {
+  border-color: #f2b0b0;
+  color: #b3261e;
+}
+
+.btn-cancelar-reserva:hover:not(:disabled) {
+  background: #fdeaea;
+}
+
+.btn-cancelar-reserva:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.historial-empty {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: #666;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .reserva-row-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* ========== FOOTER ========== */
+
+footer {
+    background-color: #001b30; 
+    color: #ffffff;
+    padding: 50px 20px 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+.footer-title {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.footer-text {
+    color: #d0d0d0;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #d0d0d0;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #2a3f55;
+    font-size: 0.85rem;
+    color: #b5b5b5;
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Ajuste de grid en pantallas medianas */
+@media (max-width: 1100px) {
+    .panel-layout {
+        width: 94%;
+    }
+
+    .panel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MÓVIL: sin sidebar, cards en una columna, botones al final como menú */
+@media (max-width: 900px) {
+
+    .panel-layout {
+        width: 92%;
+        margin: 24px auto 32px;
+        flex-direction: column;
+    }
+
+    /* Ocultar sidebar en móvil */
+    .panel-sidebar {
+        display: none;
+    }
+
+    .panel-main {
+        width: 100%;
+    }
+
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Mostrar Acciones solo en móvil */
+    .panel-acciones {
+        display: block;
+        margin-top: 20px;
+    }
+}
+
+/* Responsive footer */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+

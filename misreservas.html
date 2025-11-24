@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis reservas - Nova Horizons Air</title>
+  <link rel="stylesheet" href="StylesCss/stylesmisreservas.css">
+  <link rel="icon" type="image/jpg" href="recursos/logonovaG.png"/>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="barra-top">
+    <div class="barra-top-contenido">
+      <a href="index.html">
+        <img src="recursos/navlogo.png" alt="Nova Horizon Air" class="barra-top-logo">
+      </a>
+      <a href="index.html">
+        <span class="barra-top-texto">NOVA HORIZONS AIR</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- PANEL -->
+  <main class="panel-layout">
+
+    <!-- SIDEBAR LATERAL (igual que en panelcliente) -->
+    <aside class="panel-sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">👤</div>
+        <div>
+          <p class="sidebar-name" id="sidebarNombreCliente">Cliente Nova</p>
+          <p class="sidebar-email" id="sidebarEmailCliente">correo@ejemplo.com</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="panelcliente.html" class="sidebar-link">
+          <span class="sidebar-icon">🏠</span>
+          <span>Inicio</span>
+        </a>
+        <a href="buscarvueloclient.html" class="sidebar-link">
+          <span class="sidebar-icon">🔍</span>
+          <span>Buscar vuelos</span>
+        </a>
+        <a href="misreservas.html" class="sidebar-link active">
+          <span class="sidebar-icon">📄</span>
+          <span>Mis reservas</span>
+        </a>
+        <a href="reservarvuelo.html" class="sidebar-link">
+          <span class="sidebar-icon">✈</span>
+          <span>Millas</span>
+        </a>
+      </nav>
+
+      <button class="sidebar-logout" id="btnCerrarSesionLateral">
+        ⏻ Cerrar sesión
+      </button>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <section class="panel-main">
+      <h1 class="registro-title">Mis reservas</h1>
+      <p class="panel-subtitle">
+        Aquí puedes ver el historial de tus vuelos, revisar su estado y cancelar reservas activas.
+      </p>
+
+      <section class="panel-grid">
+        <article class="card card-historial">
+          <header class="historial-header">
+            <div>
+              <h2>Historial de vuelos</h2>
+              <p class="historial-subtitle">Solo se muestran las reservas asociadas a tu cuenta.</p>
+            </div>
+            <span id="contadorReservas" class="historial-contador">0 reservas encontradas</span>
+          </header>
+
+          <div id="contenedorReservas" class="tabla-reservas">
+            <!-- filas generadas por JS -->
+          </div>
+
+          <p id="mensajeReservas" class="historial-empty">
+            Aún no has realizado ninguna reserva.
+          </p>
+        </article>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (igual que en panelcliente) -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-section">
+        <img src="recursos/navlogo.png" alt="Logo" class="footer-logo">
+        <p class="footer-text">Nova Horizons Air — Un nuevo día, un nuevo vuelo.</p>
+      </div>
+
+      <div class="footer-section">
+        <h3 class="footer-title">Enlaces</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="buscarvueloclient.html">Reservas</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3 class="footer-title">Contáctanos</h3>
+        <p class="footer-text">Tel: +1 (809) 555-2025</p>
+        <p class="footer-text">Email: info@novahorizonair.com</p>
+        <p class="footer-text">Santo Domingo, República Dominicana</p>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Nova Horizons Air — Todos los derechos reservados.
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="Scripts/misreservas.js"></script>
+</body>
+</html>

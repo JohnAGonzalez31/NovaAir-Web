@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/jpg" href="recursos\logonovaG.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="StylesCss\styles.css">
+    <title>Nova Horizons Air Lines</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-4oV5jYkWgYh0ZqTcTmpu7zB20rvlXPzAiFyOgtO6tK7PcTQEIbhK1f0kJghwVtJ+e0jC3kKWEm8Pz3r0PVrV2Q==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <header class="hero">
+        <nav class="barra-nav"> <!-- Barra de navegación -->
+
+            <div class="logo">
+                <a href="index.html">
+                    <img src="recursos\navlogo.png" alt="logo" >
+                </a>
+                    <span class="label-marca">Nova Horizons Air</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="index.html#buscar-vuelo">Busca vuelos</a>
+                <a href="index.html#reseñas">Sobre nosotros</a>
+                <a href="index.html#pie-pag">Contacto</a>
+            </div>
+
+            <div class="nav-derecha">
+                <button  onclick="window.location.href='iniciosesion.html'">Iniciar Sesión</button>
+                <button  onclick="window.location.href='registro.html'" class="btn-nav">Registrarse</button>
+            </div>
+        </nav>
+
+       <div class="hero-imagen">
+            <img src="recursos/horizonte.jpg" alt="Imagen principal">
+
+            <div class="hero-texto">
+                <h2>Explora el mundo con Nova Horizons Air</h2>
+                <p>Un nuevo día, un nuevo vuelo</p>
+            </div>
+        </div>
+
+    </header>
+    <main>
+        <!-- buscador de vuelos-->
+        <section class="buscador-vuelos" id="buscar-vuelo">
+            <div class="contenedor-vuelos">
+                
+                <h1 class="titulo-buscador">Tu viaje comienza aquí</h1>
+                <p class="subtitulo-buscador">Explora rutas, compara precios y despega.</p>
+                    
+                    <!-- formulario -->
+                    <div class="tarjeta-buscador">
+                        <form class="formulario-vuelos" id="form-busqueda">
+                            
+                            <div class="campo-vuelo">
+                                <label for="origen">Numero de vuelo</label>
+                                <input type="text" id="numero-vuelo" placeholder="Ej.  VNH1022">
+                            </div>
+                    
+                            <div class="campo-vuelo">
+                                <label for="origen">Origen</label>
+                                <input type="text" id="origen" placeholder="Santo Domingo...">
+                            </div>
+                        
+                            <div class="campo-vuelo">
+                                <label for="destino">Destino</label>
+                                <input type="text" id="destino" placeholder="Nueva York...">
+                            </div>
+                    
+                            <div class="campo-vuelo">
+                                <label for="rango-fechas">Salida - Regreso</label>
+                                <input type="text" id="rango-fechas" placeholder="mm/dd/yyyy - mm/dd/yyyy">
+                            </div>
+                        
+                            <div class="campo-vuelo">
+                                <label for="clase">Clase</label>
+                                <select id="clase">
+                                    <option value="todas">Todas</option>
+                                    <option value="Economica">Económica</option>
+                                    <option value="Negocios">Negocios</option>
+                                    <option value="Primera">Primera clase</option>
+                                </select>
+                            </div>
+                        
+                            <div class="campo-vuelo">
+                                <label for="personas">No. Pasajeros</label>
+                                <input type="number" id="personas" placeholder="1" min="1" value="1">
+                            </div>
+                        
+                            <button type="button" class="boton-buscar" id="btn-buscar">Buscar</button>
+                        </form>
+                    </div>
+    
+                <!-- Resultados -->
+                <div class="tarjeta-resultados">
+                
+                    <div class="encabezado-resultados">
+                        <span>Total: <span id="total-vuelos">0</span></span>
+                    
+                        <span class="etiqueta-filas">
+                            Filas por página:
+                            <select id="filas-por-pagina">
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                            </select>
+                        </span>
+                    </div>
+                
+                    <table class="tabla-vuelos">
+                        <thead>
+                            <tr>
+                                <th>ID de vuelo</th>
+                                <th>Precio</th>
+                                <th>Origen</th>
+                                <th>Destino</th>
+                                <th>Fecha</th>
+                                <th>Clase</th>
+                                <th>No. Pasajeros</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-vuelos"></tbody>
+                    </table>
+
+
+                    <div class="paginacion">
+                        <button class="btn-pagina" id="btn-anterior">Anterior</button>
+                    
+                        <div class="numeros-pagina">
+                            <span id="info-pagina" class="numero-pagina activo">Página 1 de 1</span>
+                        </div>
+                    
+                        <button class="btn-pagina" id="btn-siguiente">Siguiente</button>
+                    </div>
+                
+                </div>
+            
+            </div>
+        </section>
+
+        <!-- Ventajas -->
+       <section class="seccion-ventajas">
+            <h2 class="titulo-ventajas">Ventajas de Volar con Nova Horizons Air</h2>
+            <p class="descripcion-ventajas">
+                Disfruta una experiencia de vuelo superior con comodidad, seguridad y beneficios pensados para ti.
+            </p>
+        
+            <div class="contenedor-ventajas">
+            
+                <div class="ventaja-item">
+                    <img src="recursos/despegue.jpeg" alt="Puntualidad">
+                    <div class="ventaja-info">
+                        <h3>⏱️ Puntualidad Garantizada</h3>
+                        <p>Nuestros vuelos mantienen una tasa de puntualidad líder en la industria.</p>
+                    </div>
+                </div>
+            
+                <div class="ventaja-item">
+                    <img src="recursos/comodo.jpeg" alt="Comodidad">
+                    <div class="ventaja-info">
+                        <h3>💺 Asientos Cómodos</h3>
+                        <p>Viaja con más espacio, mejores materiales y una experiencia más cómoda.</p>
+                    </div>
+                </div>
+            
+                <div class="ventaja-item">
+                    <img src="recursos/precios.jpeg" alt="Precios">
+                    <div class="ventaja-info">
+                        <h3>🔖 Precios Competitivos</h3>
+                        <p>Obtén el mejor valor en tus vuelos con tarifas accesibles todo el año.</p>
+                    </div>
+                </div>
+
+                <div class="ventaja-item">
+                    <img src="recursos/atencion.jpeg" alt="Soporte">
+                    <div class="ventaja-info">
+                        <h3>💬 Atención al Cliente 24/7</h3>
+                        <p>Estamos disponibles en todo momento para ayudarte antes, durante y después del vuelo.</p>
+                    </div>
+                </div>
+
+                <div class="ventaja-item">
+                    <img src="recursos/NovaMiles.png" alt="millas">
+                    <div class="ventaja-info">
+                        <h3>✈️ Acumulación de Millas NovaMiles™</h3>
+                        <p>Gana millas por cada vuelo y canjéalas por descuentos, mejoras de asiento, equipaje adicional o boletos gratis. Mientras más vuelas, más beneficios exclusivos recibes.</p>
+                    </div>
+                </div>
+
+                <div class="ventaja-item">
+                    <img src="recursos/todonuno.jpg" alt="Paquetes">
+                    <div class="ventaja-info">
+                        <h3>📦 Paquetes de Viaje Todo en Uno</h3>
+                        <p>Ahorra más combinando vuelo + hotel + transporte. Nuestros paquetes especiales te ofrecen el mejor valor con opciones personalizadas para tus planes de vacaciones o viajes de trabajo.</p>
+                    </div>
+                </div>
+            
+            </div>
+        </section>
+
+        
+        <!-- Reseñas -->
+        <section class="seccion-resenas" id="reseñas">
+            <h2 class="titulo-resenas">Lo que dicen nuestros viajeros</h2>
+        
+            <div class="contenedor-resenas">
+            
+                <div class="tarjeta-resena">
+                    <p class="texto-resena">
+                        “Un servicio excelente, el vuelo fue puntual y muy cómodo.”
+                    </p>
+                    <div class="autor-resena">
+                        <span class="nombre-resena">John G.</span>
+                        <span class="estrellas-resena">★★★★★</span>
+                    </div>
+                </div>
+            
+                <div class="tarjeta-resena">
+                    <p class="texto-resena">
+                        “La atención del personal fue increíble. Muy rápidos.”
+                    </p>
+                    <div class="autor-resena">
+                        <span class="nombre-resena">Carlos S.</span>
+                        <span class="estrellas-resena">★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="tarjeta-resena"> 
+                    <p class="texto-resena"> 
+                        “Muy buena experiencia en general. El avión estaba limpio 
+                        y los asientos eran cómodos.” 
+                    </p> 
+                    <div class="autor-resena"> 
+                        <span class="nombre-resena">Andreiny F.</span> 
+                        <span class="estrellas-resena">★★★★★</span> 
+                    </div>
+                </div>
+
+                <div class="tarjeta-resena"> 
+                    <p class="texto-resena"> 
+                        “Buen precio y excelente trato del personal. 
+                        Solo recomendaría un poco más de espacio para las piernas.”
+                    </p> 
+                    <div class="autor-resena"> 
+                        <span class="nombre-resena">Angel R.</span> 
+                        <span class="estrellas-resena">★★★★★</span> 
+                    </div>
+                </div>
+
+                <div class="tarjeta-resena"> 
+                    <p class="texto-resena"> 
+                        “Excelente servicio en general. 
+                        El check-in fue rápido y el personal muy amable. ¡Recomendado!”
+                    </p> 
+                    <div class="autor-resena"> 
+                        <span class="nombre-resena">Enoc S.</span> 
+                        <span class="estrellas-resena">★★★★★</span> 
+                    </div>
+                </div>
+            
+            </div>
+        </section>
+    </main>
+
+   <footer class="footer" id="pie-pag">
+        <div class="footer-container">
+
+            <!-- Logo + descripción -->
+            <div class="footer-section">
+                <img src="recursos/navlogo.png" alt="Logo" class="footer-logo">
+                <p class="footer-text">
+                    Nova Horizons Air — Un nuevo día, un nuevo vuelo.
+                </p>
+            </div>
+
+            <!-- Links rápidos -->
+            <div class="footer-section">
+                <h3 class="footer-title">Enlaces</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="#">Reservas</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacto -->
+            <div class="footer-section">
+                <h3 class="footer-title">Contáctanos</h3>
+                <p class="footer-text">Tel: +1 (809) 555-2025</p>
+                <p class="footer-text">Email: info@novahorizonair.com</p>
+                <p class="footer-text">Santo Domingo, República Dominicana</p>
+            </div>
+
+        <div class="footer-bottom">
+            © 2025 Nova Horizons Air — Todos los derechos reservados.
+        </div>
+    </footer>
+    <script src="Scripts/dbvuelos.js"></script> 
+    <script src="Scripts/index.js"></script>
+    
+
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar vuelo - Nova Horizons Air</title>
+    <link rel="stylesheet" href="StylesCss/stylesreserva.css">
+    <link rel="icon" type="image/jpg" href="recursos/logonovaG.png"/>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="barra-top">
+        <div class="barra-top-contenido">
+            <a href="index.html">
+                <img src="recursos/navlogo.png" alt="Nova Horizon Air" class="barra-top-logo">
+            </a>
+            <a href="index.html">
+                <span class="barra-top-texto">NOVA HORIZONS AIR</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="reserva-layout">
+
+        <!-- Columna izquierda: resumen de vuelo + datos pasajeros + pago -->
+        <section class="card-reserva">
+            <h1 class="reserva-title">Confirmar reserva</h1>
+
+            <div class="vuelo-resumen" id="infoVuelo"></div>
+
+            <div class="reserva-beneficios">
+                <h2>Tu vuelo incluye</h2>
+                <ul>
+                    <li>Equipaje de mano y snack a bordo.</li>
+                    <li>Cambios flexibles sujetos a tarifa.</li>
+                    <li>Soporte 24/7 de Nova Horizons Air.</li>
+                </ul>
+            </div>
+
+            <!-- FORMULARIO 1: DATOS DE LA RESERVA -->
+            <form id="formReserva" class="form-reserva">
+
+                <div class="input-box">
+                    <label for="nombrePasajero">Nombre del pasajero</label>
+                    <input type="text" id="nombrePasajero" placeholder="Ej: John Gonzalez" required>
+                </div>
+
+                <div class="dos-columnas">
+                    <div class="input-box">
+                        <label for="pasajeros">Pasajeros</label>
+                        <input type="number" id="pasajeros" min="1" value="1">
+                    </div>
+
+                    <div class="input-box">
+                        <label for="equipaje">Equipaje</label>
+                        <select id="equipaje">
+                            <option value="solo-mano">Solo equipaje de mano (incluido)</option>
+                            <option value="1-maleta">1 maleta facturada (+US$ 35 c/u)</option>
+                            <option value="2-maletas">2 maletas facturadas (+US$ 60 c/u)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="precio-total" id="textoTotal">
+                    Total estimado: —
+                </p>
+
+                <p class="texto-asiento-seleccion" id="textoAsiento">
+                    Aún no has seleccionado un asiento.
+                </p>
+
+                <button type="submit" class="btn-confirmar">
+                    Confirmar reserva
+                </button>
+
+                <p id="mensajeReserva" class="alerta"></p>
+            </form>
+
+            <!-- FORMULARIO 2: PAGO (INICIALMENTE OCULTO) -->
+            <section id="seccionPago" class="pago-inline" style="display:none; margin-top:24px;">
+                <h2 class="pago-inline-title">Completar pago</h2>
+                <p class="pago-inline-text">
+                    Tu reserva ha sido registrada. Ingresa los datos de tu método de pago para simular el cobro.
+                    Se mostrará un mensaje de confirmación y se simulará el envío de un correo con los detalles del vuelo.
+                </p>
+
+                <p id="resumenPagoInline" class="pago-resumen-inline"></p>
+
+                <form id="formPago" class="form-pago">
+                    <div class="metodo-wrapper">
+                        <div class="metodo-header">
+                            <label class="metodo-radio">
+                                <input type="radio" name="metodo" value="tarjeta" checked>
+                                <span>Tarjeta de crédito</span>
+                            </label>
+
+                            <div class="metodo-brands">
+                                <span class="brand-pill">VISA</span>
+                                <span class="brand-pill">MasterCard</span>
+                                <span class="brand-pill">AMEX</span>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label>Número de tarjeta</label>
+                            <input type="text" id="numTarjeta" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+
+                        <div class="campo">
+                            <label>Nombre del titular</label>
+                            <input type="text" id="nombreTitular" placeholder="Como aparece en la tarjeta">
+                        </div>
+
+                        <div class="campo-grid">
+                            <div class="campo">
+                                <label>Fecha de vencimiento (MM/AA)</label>
+                                <input type="text" id="fechaVenc" maxlength="5" placeholder="MM/AA">
+                            </div>
+                            <div class="campo">
+                                <label>Código de seguridad</label>
+                                <input type="password" id="cvv" maxlength="4" placeholder="CVV">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metodo-wrapper metodo-paypal">
+                        <label class="metodo-radio">
+                            <input type="radio" name="metodo" value="paypal">
+                            <span>PayPal</span>
+                        </label>
+                        <div class="metodo-brands">
+                            <span class="brand-pill">VISA</span>
+                            <span class="brand-pill">MasterCard</span>
+                            <span class="brand-pill">AMEX</span>
+                        </div>
+                        <p class="metodo-info">
+                            En esta simulación, PayPal se procesa igual que la tarjeta, solo para efectos académicos.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-pagar">
+                        Pagar ahora
+                    </button>
+
+                    <p id="mensajePago" class="alerta"></p>
+                </form>
+            </section>
+
+        </section>
+
+        <!-- Columna derecha: imagen + selección de asiento -->
+        <section class="card-reserva card-asientos">
+            <div class="asientos-hero">
+                <div class="asientos-texto">
+                    <h2 class="asientos-titulo">Selecciona tu asiento</h2>
+                    <p class="asientos-subtitulo">
+                        Elige dónde quieres viajar. Verás los asientos ocupados y disponibles en tiempo real.
+                    </p>
+
+                    <div class="legend-asientos">
+                        <div class="legend-pill">
+                            <span class="box disponible"></span>
+                            <span>Disponible</span>
+                        </div>
+                        <div class="legend-pill">
+                            <span class="box ocupado"></span>
+                            <span>No disponible</span>
+                        </div>
+                        <div class="legend-pill">
+                            <span class="box seleccionado"></span>
+                            <span>Seleccionado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="asientos-imagen">
+                    <img src="recursos/pasajeros.jpeg"
+                         alt="Pasajeros disfrutando su vuelo"
+                         class="asiento-foto">
+                </div>
+            </div>
+
+            <div id="seatGrid" class="asientos-wrapper">
+                <!-- Botones de asientos generados con JS -->
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <img src="recursos/navlogo.png" alt="Logo" class="footer-logo">
+                <p class="footer-text">
+                    Nova Horizons Air — Un nuevo día, un nuevo vuelo.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Enlaces</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="panelcliente.html">Panel del cliente</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Contáctanos</h3>
+                <p class="footer-text">Tel: +1 (809) 555-2025</p>
+                <p class="footer-text">Email: info@novahorizonair.com</p>
+                <p class="footer-text">Santo Domingo, República Dominicana</p>
+            </div>
+
+            <div class="footer-bottom">
+                © 2025 Nova Horizons Air — Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="Scripts/reservarvuelo.js"></script>
+</body>
+</html>

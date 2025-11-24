@@ -1,0 +1,232 @@
+/* LOGIN FULLSCREEN STYLE*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+/* CONTENEDOR PRINCIPAL */
+.login-hero {
+    width: 100%;
+    height: 100vh;
+    background: url("/recursos/LoginBG.jpg");  /* ajustado */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: stretch;
+}
+
+
+/* CAPA OSCURA ENCIMA DE LA IMAGEN */
+.login-hero-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.45)
+    );
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%; /* solo padding lateral */
+    color: #fff;
+}
+
+/* COLUMNA IZQUIERDA DE BIENVENIDA */
+
+.login-hero-left {
+    flex: 1;
+    max-width: 500px;
+}
+
+.login-welcome-title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.login-welcome-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 360px;
+    margin-bottom: 25px;
+}
+
+.login-social {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.login-social-icons a {
+    margin-right: 14px;
+    color: #ffd533;
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+
+.login-social-icons a:hover {
+    color: #ffffff;
+}
+
+/*COLUMNA DERECHA (FORMULARIO)*/
+
+.login-hero-right {
+    flex: 1;
+    max-width: 420px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 30px 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    color: #001b30;
+    align-self: center;
+}
+
+/* LOGO + MARCA */
+.login-brand-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.login-logo {
+    width: 42px;
+}
+
+.login-brand-name {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #001b30;
+}
+
+/* TITULO DEL FORMULARIO */
+.login-form-title {
+    font-size: 1.7rem;
+    margin-bottom: 18px;
+}
+
+/* MENSAJES DE ERROR / INFO */
+.login-msg {
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.login-msg.error {
+    background-color: #ffe5e5;
+    color: #b00020;
+}
+
+.login-msg.info {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+}
+
+.login-msg.hidden {
+    display: none;
+}
+
+/* FORMULARIO */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.login-form-group label {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.login-form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.login-form-group input:focus {
+    border-color: #2f75ff;
+}
+
+/* RECORDARME + LINK */
+.login-form-extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+    font-size: 0.85rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.login-small-link {
+    color: #2f75ff;
+    text-decoration: none;
+}
+
+.login-small-link:hover {
+    text-decoration: underline;
+}
+
+/* BOTÓN PRINCIPAL */
+.login-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 8px;
+    border: none;
+    background-color: #001b30;
+    color: #ffd533;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background-color: #01233f;
+    transform: translateY(-2px);
+}
+
+/* TEXTO FINAL */
+.login-bottom-text {
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+/*RESPONSIVE */
+
+@media (max-width: 900px) {
+    .login-hero {
+        height: auto;
+        padding: 40px 0;
+    }
+
+    .login-hero-overlay {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .login-hero-right {
+        max-width: 100%;
+        margin-top: 30px;
+    }
+}

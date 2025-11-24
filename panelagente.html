@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel del Agente - Nova Horizons Air</title>
+  <link rel="stylesheet" href="StylesCss/stylesagente.css">
+  <link rel="icon" type="image/jpg" href="recursos/logonovaG.png"/>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="barra-top">
+    <div class="barra-top-contenido">
+      <a href="index.html">
+        <img src="recursos/navlogo.png" alt="Nova Horizon Air" class="barra-top-logo">
+      </a>
+      <a href="index.html">
+        <span class="barra-top-texto">NOVA HORIZONS AIR</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="panel-container">
+    
+    <!-- CABECERA DEL PANEL -->
+    <section class="panel-header">
+      <div class="agente-info">
+        <div class="agente-avatar">👤</div>
+        <div>
+          <p class="agente-nombre" id="nombreAgente">Nombre del Agente</p>
+          <p class="agente-email" id="emailAgente">agente@novahorizonair.com</p>
+        </div>
+      </div>
+
+      <button id="btnCerrarSesion" class="btn-secundario">Cerrar sesión</button>
+    </section>
+
+    <!-- TARJETAS RESUMEN -->
+    <section class="panel-resumen">
+      <div class="card-resumen">
+        <span class="card-label">Vuelos totales</span>
+        <span class="card-value" id="cardTotalVuelos">0</span>
+      </div>
+      <div class="card-resumen">
+        <span class="card-label">Vuelos activos</span>
+        <span class="card-value" id="cardVuelosActivos">0</span>
+      </div>
+      <div class="card-resumen">
+        <span class="card-label">Vuelos cancelados</span>
+        <span class="card-value" id="cardVuelosCancelados">0</span>
+      </div>
+    </section>
+
+    <!-- LAYOUT CON MENU LATERAL + CONTENIDO -->
+    <section class="panel-layout">
+  <!-- MENÚ LATERAL -->
+  <aside class="panel-menu">
+    <button class="menu-item active">Vuelos</button>
+    <button class="menu-item" disabled>Reservas</button>
+    <button class="menu-item" disabled>Clientes</button>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL (GESTIÓN DE VUELOS) -->
+  <div class="panel-main">
+    <div class="panel-main-header">
+      <div>
+        <h2>Gestión de vuelos</h2>
+        <p class="panel-subtitle">
+          Consulta, edita o cancela vuelos de la base de datos simulada.
+        </p>
+      </div>
+    
+      <div class="panel-actions">
+        <input
+          type="text"
+          id="inputBuscarCodigo"
+          class="input-buscar-vuelo"
+          placeholder="Buscar por código (Ej: VNH1022)">
+        <button id="btnNuevoVuelo" class="btn-primario">+ Nuevo vuelo</button>
+      </div>
+    </div>
+
+    <!-- TABLA DE VUELOS -->
+    <div class="tabla-wrapper">
+      <table class="tabla-vuelos">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Fecha</th>
+                <th>Clase</th>
+                <th>Precio (USD)</th>
+                <th>Asientos</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbodyVuelos">
+              <!-- Se llena por JS -->
+            </tbody>
+      </table>
+      <p id="mensajeSinVuelos" class="mensaje-vacio" style="display:none;">
+        No hay vuelos registrados actualmente.
+        </p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- MODAL EDITAR / NUEVO VUELO -->
+  <div class="modal-overlay" id="modalVuelo">
+    <div class="modal">
+      <h3 id="modalTitulo">Editar vuelo</h3>
+      
+      <form id="formVuelo">
+        <div class="form-group">
+          <label for="inputCodigo">Código</label>
+          <input type="text" id="inputCodigo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputOrigen">Origen</label>
+          <input type="text" id="inputOrigen" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputDestino">Destino</label>
+          <input type="text" id="inputDestino" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputFecha">Fecha</label>
+          <input type="date" id="inputFecha" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inputClase">Clase</label>
+          <select id="inputClase" required>
+            <option value="Economica">Económica</option>
+            <option value="Ejecutiva">Ejecutiva</option>
+            <option value="Primera">Primera</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputPrecio">Precio (USD)</label>
+          <input type="number" id="inputPrecio" min="0" step="1" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
+          <button type="submit" class="btn-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <img src="recursos/navlogo.png" alt="Logo" class="footer-logo">
+            <p class="footer-text">
+                Nova Horizons Air — Un nuevo día, un nuevo vuelo.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3 class="footer-title">Enlaces</h3>
+            <ul class="footer-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="panelcliente.html">Panel del cliente</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3 class="footer-title">Contáctanos</h3>
+            <p class="footer-text">Tel: +1 (809) 555-2025</p>
+            <p class="footer-text">Email: info@novahorizonair.com</p>
+            <p class="footer-text">Santo Domingo, República Dominicana</p>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Nova Horizons Air — Todos los derechos reservados.
+        </div>
+    </div>
+  </footer>
+
+  <!-- JS: base de datos simulada + lógica del panel -->
+  <script src="Scripts/dbvuelos.js"></script>
+  <script src="Scripts/panelagente.js"></script>
+</body>
+</html>

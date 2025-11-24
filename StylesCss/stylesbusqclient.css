@@ -1,0 +1,377 @@
+/* ====================== RESET ====================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+/* ====================== BARRA SUPERIOR ====================== */
+.barra-top {
+    width: 100%;
+    height: 60px;
+    background-color: #00101f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #0f2840;
+}
+
+.barra-top-contenido {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra-top-logo {
+    height: 30px;
+}
+
+.barra-top-texto {
+    color: #ffffff;
+    letter-spacing: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.barra-top a {
+    text-decoration: none;
+}
+
+/* ====================== LAYOUT GENERAL (SIDEBAR + MAIN) ====================== */
+
+.panel-layout {
+    width: 95%;
+    max-width: 1400px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 40px;                            
+    align-items: flex-start;
+}
+
+/* ======================= SIDEBAR CLIENTE ======================= */
+
+.panel-sidebar {
+    width: 300px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px 20px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+}
+
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e6e9f0;
+}
+
+.sidebar-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #dfe8ff;
+    color: #001b30;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #001b30;
+}
+
+.sidebar-email {
+    font-size: 0.9rem;
+    color: #5d6d7e;
+}
+
+.sidebar-nav {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-size: 1rem;
+    color: #001b30;
+    padding: 10px 16px;
+    border-radius: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background: #e9f2ff;
+}
+
+.sidebar-link.active {
+    background: #001b30;
+    color: #ffffff;
+}
+
+.sidebar-link.active .sidebar-icon {
+    color: #ffffff;
+}
+
+.sidebar-icon {
+    font-size: 1.2rem;
+    color: #001b30;
+}
+
+
+.sidebar-logout {
+    margin-top: auto;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-logout:hover {
+    background: #be123c;
+    transform: translateY(-1px);
+}
+
+
+/* ====================== CONTENIDO PRINCIPAL ====================== */
+
+.panel-main {
+    width: 100%;
+}
+
+.registro-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #001b30;
+}
+
+.panel-subtitle {
+    font-size: 0.92rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* ====================== CARDS GENERALES ====================== */
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #001b30;
+}
+
+/* ====================== FORM BUSCAR VUELOS ====================== */
+
+.form-busqueda {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-box label {
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.input-box input,
+.input-box select {
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid #cbd3dd;
+    font-size: 0.9rem;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+    outline: none;
+    border-color: #001b30;
+    box-shadow: 0 0 0 2px rgba(0,27,48,0.2);
+}
+
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* ====================== BOTONES ====================== */
+
+.btn-crear {
+    background: #001b30;
+    color: white;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.15s all ease;
+}
+
+.btn-crear:hover {
+    background: #022645;
+}
+
+/* ====================== RESULTADOS ====================== */
+
+.mensaje-resultados {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.lista-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* TARJETA DE UN VUELO (INYECTADA POR JS) */
+.resultado-vuelo {
+    background: white;
+    border: 1px solid #e0e5f0;
+    border-radius: 12px;
+    padding: 15px 18px;
+}
+
+.resultado-vuelo h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #001b30;
+}
+
+.resultado-vuelo p {
+    font-size: 0.88rem;
+    margin: 2px 0;
+    color: #444;
+}
+
+/* ====================== FOOTER ====================== */
+
+.footer {
+    margin-top: 50px;
+    background-color: #001b30;
+    color: #ffffff;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.footer-logo {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+.footer-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: #d0d0d0;
+    margin-bottom: 6px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #d0d0d0;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    grid-column: span 3;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #2a3f55;
+    font-size: 0.85rem;
+    color: #b5b5b5;
+}
+
+/* ====================== RESPONSIVE ====================== */
+
+@media (max-width: 980px) {
+    .panel-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}

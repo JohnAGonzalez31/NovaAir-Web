@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Vuelos - Nova Horizons Air</title>
+    <link rel="stylesheet" href="StylesCss/stylesbusqclient.css" />
+    <link rel="icon" type="image/jpg" href="recursos/logonovaG.png"/>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="barra-top">
+        <div class="barra-top-contenido">
+            <a href="index.html">
+                <img src="recursos/navlogo.png" alt="Nova Horizon Air" class="barra-top-logo">
+            </a>
+            <a href="index.html">
+                <span class="barra-top-texto">NOVA HORIZONS AIR</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="panel-layout">
+        <!-- SIDEBAR LATERAL -->
+        <aside class="panel-sidebar">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">👤</div>
+                <div>
+                    <p class="sidebar-name" id="sidebarNombreCliente">Cliente Nova</p>
+                    <p class="sidebar-email" id="sidebarEmailCliente">correo@ejemplo.com</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="panelcliente.html" class="sidebar-link">
+                    <span class="sidebar-icon">🏠</span> Inicio
+                </a>
+                <a href="buscarvueloclient.html" class="sidebar-link active">
+                    <span class="sidebar-icon">🔍</span> Buscar vuelos
+                </a>
+                <a href="misreservas.html" class="sidebar-link">
+                    <span class="sidebar-icon">📄</span> Mis reservas
+                </a>
+                <a href="reservarvuelo.html" class="sidebar-link">
+                    <span class="sidebar-icon">✈</span> Millas
+                </a>
+            </nav>
+
+            <button id="btnCerrarSesionLateral" class="sidebar-logout">⏻ Cerrar sesión</button>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <section class="panel-main">
+
+            <h1 class="registro-title">Buscar vuelos</h1>
+            <p class="panel-subtitle">
+                Ingresa tu origen, destino y fecha de ida para ver los vuelos disponibles.
+            </p>
+
+            <section class="panel-grid">
+
+                <!-- CARD FORMULARIO -->
+                <article class="card card-busqueda">
+                    <h2 class="card-title">Datos de búsqueda</h2>
+
+                    <form id="formBuscarVuelos" class="form-busqueda">
+
+                        <div class="input-box">
+                            <label for="origen">Origen</label>
+                            <input type="text" id="origen" placeholder="Ej: Santo Domingo (SDQ)">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="destino">Destino</label>
+                            <input type="text" id="destino" placeholder="Ej: Madrid (MAD)">
+                        </div>
+
+                        <div class="dos-columnas">
+                            <div class="input-box">
+                                <label for="fechaIda">Fecha de ida (obligatoria)</label>
+                                <input type="date" id="fechaIda">
+                            </div>
+
+                            <div class="input-box">
+                                <label for="fechaVuelta">Fecha regreso (opcional)</label>
+                                <input type="date" id="fechaVuelta">
+                            </div>
+                        </div>
+
+                        <div class="dos-columnas">
+                            <div class="input-box">
+                                <label for="pasajeros">Pasajeros</label>
+                                <input type="number" id="pasajeros" min="1" value="1">
+                            </div>
+
+                            <div class="input-box">
+                                <label for="clase">Clase</label>
+                                <select id="clase">
+                                    <option value="economica">Económica</option>
+                                    <option value="ejecutiva">Negocios</option>
+                                    <option value="primera">Primera Clase</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-crear">
+                            Buscar vuelos
+                        </button>
+                    </form>
+                </article>
+
+                <!-- CARD RESULTADOS -->
+                <article class="card card-resultados">
+                    <h2 class="card-title">Resultados de búsqueda</h2>
+
+                    <p id="mensajeResultados" class="mensaje-resultados">
+                        Aún no has realizado una búsqueda.
+                    </p>
+
+                    <div id="listaResultados" class="lista-resultados">
+                        <!-- JS insertará aquí los vuelos -->
+                    </div>
+                </article>
+
+            </section>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <img src="recursos/navlogo.png" alt="Logo" class="footer-logo">
+                <p class="footer-text">
+                    Nova Horizons Air — Un nuevo día, un nuevo vuelo.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Enlaces</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="panelcliente.html">Panel del cliente</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Contáctanos</h3>
+                <p class="footer-text">Tel: +1 (809) 555-2025</p>
+                <p class="footer-text">Email: info@novahorizonair.com</p>
+                <p class="footer-text">Santo Domingo, República Dominicana</p>
+            </div>
+
+            <div class="footer-bottom">
+                © 2025 Nova Horizons Air — Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="Scripts/dbvuelos.js"></script>
+    <script src="Scripts/buscliente.js"></script>
+    
+</body>
+</html>

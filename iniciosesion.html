@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/jpg" href="recursos/logonovaG.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="StylesCss/stylesLogin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <title>Iniciar sesión - Nova Horizons Air Lines</title>
+</head>
+<body>
+
+    <main class="login-hero">
+
+        <div class="login-hero-overlay">
+            <!-- LADO IZQUIERDO: texto bienvenida -->
+            <section class="login-hero-left">
+                <h1 class="login-welcome-title">Bienvenido de nuevo</h1>
+                <p class="login-welcome-text">
+                    Vuelve a tus reservas, consulta tu historial de vuelos 
+                    y sigue acumulando millas con Nova Horizons Airlines.
+                </p>
+
+                <div class="login-social">
+                    <span>Síguenos</span>
+                    <div class="login-social-icons">
+                        <a href="https://www.facebook.com/delta"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/delta/?hl=es"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Delta"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@Delta"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LADO DERECHO: formulario -->
+            <section class="login-hero-right">
+
+                <div class="login-brand-top">
+                    <a href="index.html" class="login-brand-top" style="text-decoration:none;">
+                        <img src="recursos/navlogo.png" class="login-logo" alt="Nova Horizons Air">
+                        <span class="login-brand-name">Nova Horizons Air</span>
+                    </a>
+                </div>
+
+                <h2 class="login-form-title">Iniciar sesión</h2>
+
+                <!-- Mensajes -->
+                <div id="login-msg" class="login-msg hidden"></div>
+
+                <form id="login-form" class="login-form">
+                    <div class="login-form-group">
+                        <label for="userid">User ID</label>
+                        <input type="text" id="userid" placeholder="Ej: NH-001">
+                    </div>
+
+                    <div class="login-form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="Mínimo 6 caracteres">
+                    </div>
+
+                    <div class="login-form-extra">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="login-small-link">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Iniciar sesión</button>
+                </form>
+
+                <p class="login-bottom-text">
+                    ¿Aún no tienes cuenta? <a href="registro.html" class="login-small-link">Regístrate ahora</a>
+                </p>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="Scripts/iniciosesionscripts.js"></script>
+</body>
+</html>
